@@ -8,7 +8,7 @@ import { compensateVirtualHeight, dematerializeRealDescs, materializeVirtualDesc
 import { createVirtualDOM, createVirtualDOMBatch } from './placeholders.js';
 import { updateVirtualTopLevelChildren } from './reconcile.js';
 import { configureForkRuntime, forkRuntime } from './runtime.js';
-import { isTopLevelUpdater, topLevelDescAtIndex, topLevelIndexAtPos, topLevelIndexForUpdater, virtualOptions } from './state.js';
+import { isTopLevelUpdater, shouldVirtualizeDocument, topLevelDescAtIndex, topLevelIndexAtPos, topLevelIndexForUpdater, virtualOptions } from './state.js';
 import { findVirtualRange } from './viewport.js';
 
 export function configureVirtualization(dependencies) {
@@ -40,6 +40,7 @@ export {
     registerTopLevelDesc,
     rememberEstimatedHeight,
     scheduleVirtualActivation,
+    shouldVirtualizeDocument,
     shouldVirtualizeTopLevel,
     syncTopLevelDescCount,
     topLevelDescAtIndex,

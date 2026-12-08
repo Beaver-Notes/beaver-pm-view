@@ -29,6 +29,13 @@ export const SCROLL_MATERIALIZATION_MAX_PER_FRAME = 8;
 // a local edit, and the virtualized reconciler is cheaper than the generic
 // ProseMirror path.
 export const MAX_FAST_PATH_BLOCKS = 8;
+
+// A top-level block count says little about what a document costs to render:
+// a note whose whole weight sits in one or two paragraphs has a handful of
+// blocks and still builds a text node of a million characters. A document
+// whose content size (the text plus the nodes between it) passes this is
+// virtualized whatever its block count.
+export const LARGE_DOCUMENT_SIZE = 256 * 1024;
 export const DEFAULT_HEADING = {
     1: { fontSize: 38.34, lineHeight: 42.6, margin: 38.34 },
     2: { fontSize: 25.56, lineHeight: 34.08, margin: 25.56 },

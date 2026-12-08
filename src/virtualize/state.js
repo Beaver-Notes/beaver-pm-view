@@ -1,4 +1,4 @@
-import { DEFAULT_CONTENT_WIDTH } from './constants.js';
+import { DEFAULT_CONTENT_WIDTH, LARGE_DOCUMENT_SIZE } from './constants.js';
 
 export function virtualOptions(view) {
     let options = view._props.virtualizeTopLevel;
@@ -7,6 +7,16 @@ export function virtualOptions(view) {
         !Number.isFinite(options.overscanPx) || options.overscanPx < 0)
         return null;
     return options;
+}
+
+// The block count the caller passes is a threshold on top-level nodes, which
+// misses a document that carries its weight in the text of a few blocks. The
+// fragment keeps its size, so this read is constant time however much text the
+// document holds.
+export function shouldVirtualizeDocument(view, options) {
+    let doc = view.state.doc;
+    return doc.childCount > options.threshold ||
+        doc.content.size > LARGE_DOCUMENT_SIZE;
 }
 
 export function topLevelIndexAtPos(doc, pos) {

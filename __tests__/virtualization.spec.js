@@ -1590,6 +1590,24 @@ describe('top-level virtualization', () => {
     place.remove();
   });
 
+  it('virtualizes a large document whatever its block count', () => {
+    withViewportHeight(100, () => {
+      const { doc, place, view } = makeView(3, undefined, { threshold: 500, overscanPx: 0 }, 120000);
+      expect(doc.childCount).toBeLessThanOrEqual(500);
+      expect(doc.content.size).toBeGreaterThan(256 * 1024);
+
+      const state = view._virtualization;
+      expect(state).not.toBeNull();
+      expect(view.docView.children[0].virtual).toBeFalsy();
+      for (let index = state.range.end; index < doc.childCount; index++)
+        expect(view.docView.children[index].virtual).toBe(true);
+      expect(view.dom.querySelectorAll('[data-pm-virtual="true"]').length).toBeGreaterThan(0);
+
+      view.destroy();
+      place.remove();
+    });
+  });
+
   it('estimates placeholder heights by node type', () => {
     const paragraph = schema.nodes.paragraph.create(null, schema.text('x'.repeat(110)));
     const heading = schema.nodes.heading.create({ level: 3 }, schema.text('Heading'));

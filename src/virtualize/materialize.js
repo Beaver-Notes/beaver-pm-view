@@ -8,7 +8,7 @@ import {
 import { createVirtualDOM, restoreVirtualPlaceholder, virtualDOMState } from './placeholders.js';
 import { createNodeDesc, createRealDescFromVirtual, createVirtualDesc } from './descs.js';
 import { forkRuntime } from './runtime.js';
-import { topLevelDescAtIndex, topLevelIndexAtPos, virtualOptions } from './state.js';
+import { shouldVirtualizeDocument, topLevelDescAtIndex, topLevelIndexAtPos, virtualOptions } from './state.js';
 import { captureVirtualAnchor, restoreVirtualAnchor, virtualFlowHeight } from './viewport.js';
 import { recordVirtual, timeVirtual } from './perf.js';
 
@@ -81,9 +81,9 @@ export function dematerializeRealDescs(view, state, options) {
 
 function dematerializeRealDescsInner(view, state, options) {
     // A direct caller can hand in a state from a doc that no longer
-    // qualifies: never swap on a document below the threshold.
+    // qualifies: never swap on a document that does not virtualize.
     let config = virtualOptions(view);
-    if (!config || view.state.doc.childCount <= config.threshold)
+    if (!config || !shouldVirtualizeDocument(view, config))
         return 0;
     let parent = view.docView;
     if (!parent || !parent.children || !state.range)

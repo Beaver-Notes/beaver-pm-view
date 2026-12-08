@@ -7,7 +7,7 @@ import {
     readPendingVirtualMeasurements,
 } from './materialize.js';
 import { forkRuntime } from './runtime.js';
-import { topLevelDescAtIndex, topLevelIndexAtPos, virtualOptions } from './state.js';
+import { shouldVirtualizeDocument, topLevelDescAtIndex, topLevelIndexAtPos, virtualOptions } from './state.js';
 import {
     captureVirtualAnchor,
     findVirtualRange,
@@ -86,7 +86,7 @@ function scheduleVirtualScroll(view, continuation = false) {
 
 export function ensureVirtualization(view) {
     let options = virtualOptions(view);
-    if (!options || view.state.doc.childCount <= options.threshold) {
+    if (!options || !shouldVirtualizeDocument(view, options)) {
         destroyVirtualization(view);
         return null;
     }
